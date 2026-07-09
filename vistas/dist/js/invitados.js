@@ -1,23 +1,24 @@
+function inicializarDataTable(selector, contenedorBotones) {
+  var $tabla = $(selector);
+  // Corregido: no reinicializar si la tabla ya es DataTable (evita error tn/3)
+  if ($tabla.length && !$.fn.DataTable.isDataTable($tabla)) {
+    $tabla
+      .DataTable({
+        responsive: true,
+        lengthChange: false,
+        autoWidth: false,
+        buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      })
+      .buttons()
+      .container()
+      .appendTo(contenedorBotones);
+  }
+}
+
 $(function () {
-  $("#tableInvitados")
-    .DataTable({
-      responsive: true,
-      lengthChange: false,
-      autoWidth: false,
-      buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
-    })
-    .buttons()
-    .container()
-    .appendTo("#tableInvitados_wrapper .col-md-6:eq(0)");
-  $("#example2").DataTable({
-    paging: true,
-    lengthChange: false,
-    searching: false,
-    ordering: true,
-    info: true,
-    autoWidth: false,
-    responsive: true,
-  });
+  inicializarDataTable("#tableInvitados", "#tableInvitados_wrapper .col-md-6:eq(0)");
+  // Tabla de estudiantes dentro de la modal "Consultar estudiantes"
+  inicializarDataTable("#tableEstudiantes", "#tableEstudiantes_wrapper .col-md-6:eq(0)");
 });
 
 $(".editarInvitadoTabla").click(function () {
@@ -37,7 +38,7 @@ $(".editarInvitadoTabla").click(function () {
 
       console.log("Respuesta del servidor:", respuesta); 
 
-    $("#id_invitado").val(respuesta["id_invitado"]);
+    $("#editarIdInvitado").val(respuesta["id_invitado"]);
     $("#editarEstudiante").val(respuesta["id_estudiante"]);
     $("#editarEvento").val(respuesta["id_evento"]);
     $("#editarCupo").val(respuesta["cupo"]);
@@ -63,7 +64,7 @@ $(".eliminarInvitadoTabla").click(function () {
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33",
-    confirmButtonText: "Sí, eliminalo!",
+    confirmButtonText: "Sí, eliminarlo!",
     cancelButtonText: "Cancelar",
   }).then((result) => {
     if (result.value) {
@@ -79,13 +80,13 @@ $(".eliminarInvitadoTabla").click(function () {
           if (respuesta == 1) {
             Swal.fire({
               icon: "success",
-              title: "Elimando",
-              text: "Datos Eliminados conexito!",
+              title: "Eliminado",
+              text: "Datos eliminados con éxito!",
               showConfirmButton: true,
               confirmButtonText: "Cerrar",
             }).then(function (result) {
               if (result.value) {
-                window.location = "Invitados";
+                window.location = "invitados";
               }
             });
           } else {
@@ -114,16 +115,14 @@ $(".capturarEstudiantes").click(function () {
 
 })
 
-//construcción de codigo 
-$(document).ready(function(e){
-  $('#crearEvento').change(function() {
+// Construcción automática del código QR al elegir evento
+$(document).ready(function () {
+  $("#crearEvento").change(function () {
     const id_invitado = $("#id_invitado").val();
-    const cedula = $("#txtCedula").val()
-    const cupo = $("#crearCupo").val()
-    const evento = $("#crearEvento option:selected").text().replace(/\s/g, '').trim();
-    const codigoqr = "QR_"+id_invitado+"_"+evento+"_"+cupo+"_"+cedula;
-    $("#crearqr").val(codigoqr)
-    
+    const cedula = $("#txtCedula").val();
+    const cupo = $("#crearCupo").val();
+    const evento = $("#crearEvento option:selected").text().replace(/\s/g, "").trim();
+    const codigoqr = "QR_" + id_invitado + "_" + evento + "_" + cupo + "_" + cedula;
+    $("#crearqr").val(codigoqr);
   });
 });
-

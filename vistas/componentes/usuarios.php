@@ -9,7 +9,7 @@
                   </div>
                   <div class="col-sm-6">
                       <ol class="breadcrumb float-sm-right">
-                          <li class="breadcrumb-item"><a href="inicio">Incio</a></li>
+                          <li class="breadcrumb-item"><a href="inicio">Inicio</a></li>
                           <li class="breadcrumb-item active">Usuarios</li>
                       </ol>
                   </div>
@@ -76,7 +76,7 @@
                               </div>
                               <div class="modal-footer">
                                   <button type="submit" class="btn btn-primary">Guardar</button>
-                                  <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                  <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                               </div>
                               <?php
                                 $objUsuario = new contraladorUsuario();
@@ -138,7 +138,7 @@
                               <input type="hidden" name="id_usuario" id="id_usuario">
                               <div class="modal-footer">
                                   <button type="submit" class="btn btn-primary">Editar</button>
-                                  <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                  <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                               </div>
                               <?php
                                 $objUsuario->ctrlActualizarDatos();

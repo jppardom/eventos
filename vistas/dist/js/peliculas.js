@@ -1,23 +1,18 @@
 $(function () {
-  $("#tablePeliculas")
-    .DataTable({
-      responsive: true,
-      lengthChange: false,
-      autoWidth: false,
-      buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
-    })
-    .buttons()
-    .container()
-    .appendTo("#tablePeliculas_wrapper .col-md-6:eq(0)");
-  $("#example2").DataTable({
-    paging: true,
-    lengthChange: false,
-    searching: false,
-    ordering: true,
-    info: true,
-    autoWidth: false,
-    responsive: true,
-  });
+  // Corregido: solo inicializar si la tabla existe y no fue inicializada antes
+  var $tablaPeliculas = $("#tablePeliculas");
+  if ($tablaPeliculas.length && !$.fn.DataTable.isDataTable($tablaPeliculas)) {
+    $tablaPeliculas
+      .DataTable({
+        responsive: true,
+        lengthChange: false,
+        autoWidth: false,
+        buttons: ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      })
+      .buttons()
+      .container()
+      .appendTo("#tablePeliculas_wrapper .col-md-6:eq(0)");
+  }
 });
 
 $(".editarPeliculaTabla").click(function () {
@@ -61,7 +56,7 @@ $(".eliminarPeliculaTabla").click(function () {
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33",
-    confirmButtonText: "Sí, eliminalo!",
+    confirmButtonText: "Sí, eliminarlo!",
     cancelButtonText: "Cancelar",
   }).then((result) => {
     if (result.value) {
@@ -77,8 +72,8 @@ $(".eliminarPeliculaTabla").click(function () {
           if (respuesta == 1) {
             Swal.fire({
               icon: "success",
-              title: "Elimando",
-              text: "Datos Eliminados conexito!",
+              title: "Eliminado",
+              text: "Datos eliminados con éxito!",
               showConfirmButton: true,
               confirmButtonText: "Cerrar",
             }).then(function (result) {

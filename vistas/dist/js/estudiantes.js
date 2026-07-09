@@ -1,17 +1,12 @@
 $(function () {
-    $("#tableEstudiantes").DataTable({
-        "responsive": true, "lengthChange": false, "autoWidth": false,
-        "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-    }).buttons().container().appendTo('#tableEstudiantes_wrapper .col-md-6:eq(0)');
-    $('#example2').DataTable({
-        "paging": true,
-        "lengthChange": false,
-        "searching": false,
-        "ordering": true,
-        "info": true,
-        "autoWidth": false,
-        "responsive": true,
-    });
+    // Corregido: evita inicializar dos veces la misma tabla (error DataTables tn/3)
+    var $tablaEstudiantes = $("#tableEstudiantes");
+    if ($tablaEstudiantes.length && !$.fn.DataTable.isDataTable($tablaEstudiantes)) {
+        $tablaEstudiantes.DataTable({
+            "responsive": true, "lengthChange": false, "autoWidth": false,
+            "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+        }).buttons().container().appendTo('#tableEstudiantes_wrapper .col-md-6:eq(0)');
+    }
 });
 
 
@@ -48,7 +43,6 @@ $(".editarEstudianteTabla").click(function () {
     })
 });
 
-//funcion para eliminar un ingreso
 $(".eliminarEstudianteTabla").click(function () {
 
     var id_estudiante = $(this).attr("id_estudiante");

@@ -12,7 +12,7 @@ $eliminar->ctrEliminarEvento();
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1>Administracion de Eventos</h1>
+          <h1>Administración de Eventos</h1>
         </div>
       </div>
     </div>
@@ -96,7 +96,7 @@ $eliminar->ctrEliminarEvento();
               <h3 class="card-title">Lista de Eventos Registrados</h3>
             </div>
             <div class="card-body p-0">
-        <table class="table table-striped table-bordered m-0">
+        <table id="tableEventos" class="table table-striped table-bordered m-0">
             <thead>
               <tr>
                 <th style="width: 5%">#</th>

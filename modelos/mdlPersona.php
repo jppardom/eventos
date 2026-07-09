@@ -2,7 +2,7 @@
 require_once "conexion.php";
 class ModeloPersona
 {
-    #Función par guardar datos
+    #Función para guardar datos
     public static function guardarPersona($data)
     {
 

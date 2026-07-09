@@ -25,7 +25,7 @@ class ControladorPersona{
                 echo '<script>
                         Swal.fire({
                             icon:"success",
-                            title: "¡Datos de Peliculas Guardados Correctamente...!",
+                            title: "¡Datos de Películas Guardados Correctamente...!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
@@ -39,7 +39,7 @@ class ControladorPersona{
                 echo '<script>
                         Swal.fire({
                             icon:"error",
-                            title: "¡Datos de peliculas no se pueden guardar!",
+                            title: "¡Datos de películas no se pueden guardar!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
@@ -59,7 +59,7 @@ class ControladorPersona{
         return $res ;
     }
 
-    #Función para actualizar dartos 
+    #Función para actualizar datos 
     public function ctrlActualizarDatos (){
         if (isset($_POST['editarPelicula']) && isset($_POST['editarGenero']) && isset($_POST['editarLenguaje']) && isset($_POST['editarActor'])&&
             isset($_POST['editarAnio']) && isset($_POST['editarDoblado'])){
@@ -80,7 +80,7 @@ class ControladorPersona{
                 echo '<script>
                         Swal.fire({
                             icon:"success",
-                            title: "¡Datos de Peliculas Actualizados Correctamente...!",
+                            title: "¡Datos de Películas Actualizados Correctamente...!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
@@ -94,7 +94,7 @@ class ControladorPersona{
                 echo '<script>
                         Swal.fire({
                             icon:"error",
-                            title: "¡Datos de peliculas no se pueden ser actualizados!",
+                            title: "¡Datos de películas no se pueden actualizar!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
@@ -115,7 +115,7 @@ class ControladorPersona{
 
     }
 
-    #Función para contar los resgistros
+    #Función para contar los registros
     public static function ctrlContarPeliculas(){
         $res = ModeloPersona::contarPeliculas();
         return $res;

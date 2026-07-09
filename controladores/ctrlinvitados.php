@@ -42,7 +42,7 @@ class ControladorInvitado
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
                             if(result.value){
-                                window.location= "Invitados";
+                                window.location= "invitados";
                             }
                         })
                       </script>
@@ -56,7 +56,7 @@ class ControladorInvitado
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
                             if(result.value){
-                                window.location= "Invitados";
+                                window.location= "invitados";
                             }
                         })
                       </script>
@@ -73,12 +73,12 @@ class ControladorInvitado
     }
 
 
-    #Función para actualizar dartos 
+    #Función para actualizar datos
     public function ctrlActualizarDatosI()
     {
         if (isset($_POST['editarEstudiante']) && isset($_POST['editarEvento']) && isset($_POST['editarCupo']) && isset($_POST['editarqr'])) {
             $data = array(
-                
+                'id_invitado' => (int) $_POST['id_invitado'],
                 'id_estudiante' => (int) $_POST['editarEstudiante'],
                 'id_evento' => (int) $_POST['editarEvento'],
                 'cupo' => (int) $_POST['editarCupo'],
@@ -97,7 +97,7 @@ class ControladorInvitado
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
                             if(result.value){
-                                window.location= "Invitados";
+                                window.location= "invitados";
                             }
                         })
                       </script>
@@ -106,12 +106,12 @@ class ControladorInvitado
                 echo '<script>
                         Swal.fire({
                             icon:"error",
-                            title: "¡Datos de Invitados no se pueden ser actualizados!",
+                            title: "¡Datos de Invitados no se pueden actualizar!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){
                             if(result.value){
-                                window.location= "Invitados";
+                                window.location= "invitados";
                             }
                         })
                       </script>
@@ -125,7 +125,7 @@ class ControladorInvitado
         $res = ModeloInvitado::EliminarDatosI((int)$id);
         return $res;
     }
-    #Función para contar los resgistros
+    #Función para contar los registros
     public static function ctrlContarInvitados()
     {
         $res = ModeloInvitado::contarInvitados();

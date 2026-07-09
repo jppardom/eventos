@@ -38,7 +38,7 @@
     <div class="card-body">
       <div class="row">
 
-        <!-- Trajeta 1 Inicio -->
+        <!-- Tarjeta 1 Inicio -->
         <div class="col-lg-3 col-6">
           <!-- small box -->
           <div class="small-box bg-info">
@@ -53,9 +53,9 @@
             <a href="peliculas" class="small-box-footer">Más información <i class="fas fa-arrow-circle-right"></i></a>
           </div>
         </div>
-        <!-- Trajeta 1 Fin-->
+        <!-- Tarjeta 1 Fin-->
 
-        <!-- ************ Trajeta2 estudiantes -inicio ********** -->
+        <!-- ************ Tarjeta2 estudiantes -inicio ********** -->
         <div class="col-lg-3 col-6">
           <!-- small box -->
           <div class="small-box bg-info">
@@ -70,9 +70,9 @@
             <a href="estudiantes" class="small-box-footer">Más información <i class="fas fa-arrow-circle-right"></i></a>
           </div>
         </div>
-        <!-- ******* Trajeta2 estudiantes -fin ******* -->
+        <!-- ******* Tarjeta2 estudiantes -fin ******* -->
 
-        <!-- ************ Trajeta3 ingresos -inicio ********** -->
+        <!-- ************ Tarjeta3 ingresos -inicio ********** -->
         <div class="col-lg-3 col-6">
           <!-- small box -->
           <div class="small-box bg-info">
@@ -87,7 +87,7 @@
             <a href="ingresos" class="small-box-footer">Más información <i class="fas fa-arrow-circle-right"></i></a>
           </div>
         </div>
-        <!-- ******* Trajeta3 ingresos -fin ******* -->
+        <!-- ******* Tarjeta3 ingresos -fin ******* -->
 
 
         <!-- Default box 2 -->
@@ -109,10 +109,10 @@
             <div class="icon">
               <i class="fas fa-user-secret"></i>
             </div>
-            <a href="Invitados" class="small-box-footer">Más información <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="invitados" class="small-box-footer">Más información <i class="fas fa-arrow-circle-right"></i></a>
           </div>
         </div>
-        <!-- Trajeta 2 Fin-->
+        <!-- Tarjeta 2 Fin-->
 
 
       </div>

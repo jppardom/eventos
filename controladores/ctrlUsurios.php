@@ -112,7 +112,7 @@ class contraladorUsuario{
                 echo '<script>
                         Swal.fire({
                             icon:"error",
-                            title: "¡Datos de usuarios no se pueden ser actualizados!",
+                            title: "¡Datos de usuarios no se pueden actualizar!",
                             showConfirmButton: true,
                             confirmButtonText: "Cerrar"
                         }).then(function(result){

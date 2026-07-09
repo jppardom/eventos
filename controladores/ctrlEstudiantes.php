@@ -29,7 +29,7 @@ class ControladorEstudiante
                 echo '<script>
                     Swal.fire({
                         icon:"success",
-                        title:"Estidiante Guardado Correctamente!",
+                        title:"Estudiante Guardado Correctamente!",
                         showConfirmButton:true,
                         confirmButtonText:"Cerrar"
                     }).then(function(result){

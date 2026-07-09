@@ -49,7 +49,8 @@
          </li>
 
          <li class="nav-item">
-           <a href="Invitados" class="nav-link">
+           <!-- Corregido: href en minúscula (invitados); en Linux "Invitados" no encontraba invitados.php -->
+           <a href="invitados" class="nav-link">
              <i class="fas fa-user-secret"></i>
              <p>
                Invitados
@@ -70,7 +71,7 @@
            <a href="peliculas" class="nav-link">
              <i class="fas fa-film"></i>
              <p>
-               Peliculas
+               Películas
              </p>
            </a>
          </li>

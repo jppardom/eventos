@@ -5,11 +5,11 @@
       <a href="inicio" class="h1"><b>Sistema</b> de eventos</a>
     </div>
     <div class="card-body">
-      <p class="login-box-msg">Incio de sesión</p>
+      <p class="login-box-msg">Inicio de sesión</p>
 
       <form method="post">
         <div class="input-group mb-3">
-          <input name="usuario" type="text" class="form-control" placeholder="Nonbre de usuario">
+          <input name="usuario" type="text" class="form-control" placeholder="Nombre de usuario">
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-user"></span>

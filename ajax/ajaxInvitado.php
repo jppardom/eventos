@@ -1,6 +1,8 @@
 <?php
-require_once "../modelos/mdlInvitado.php";
-require_once "../controladores/ctrlInvitados.php";
+// Corregido: en Linux los archivos son mdlinvitado.php y ctrlinvitados.php (minúscula);
+// con mdlInvitado.php y ctrlInvitados.php el ajax de editar/eliminar no encontraba los archivos
+require_once "../modelos/mdlinvitado.php";
+require_once "../controladores/ctrlinvitados.php";
 class InvitadosAjax {
     public $id_invitados;
     

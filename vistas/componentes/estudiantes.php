@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="inicio">Incio</a></li>
+                        <li class="breadcrumb-item"><a href="inicio">Inicio</a></li>
                         <li class="breadcrumb-item active">Estudiantes</li>
                     </ol>
                 </div>
@@ -44,7 +44,7 @@
                                         <div class="row">
                                             <div class="col-lg-6">
                                                 <div class="input-group mb-3">
-                                                    <input type="text" class="form-control" name="crearCedula" id="crearCedula" placeholder="Ingrese Cedula"
+                                                    <input type="text" class="form-control" name="crearCedula" id="crearCedula" placeholder="Ingrese cédula"
                                                         required>
                                                     <div class="input-group-append">
                                                         <span class="input-group-text">
@@ -109,7 +109,7 @@
                                             <!-- periodo -->
                                             <div class="col-lg-6">
                                                 <div class="input-group mb-3">
-                                                    <input type="text" class="form-control" name="crearPeriodo" id="crearPeriodo" placeholder="Ingrese periódo" required>
+                                                    <input type="text" class="form-control" name="crearPeriodo" id="crearPeriodo" placeholder="Ingrese período" required>
 
                                                     <div class="input-group-append">
                                                         <span class="input-group-text">
@@ -157,7 +157,7 @@
                                         <div class="row">
                                             <div class="col-lg-6">
                                                 <div class="input-group mb-3">
-                                                    <input type="text" class="form-control" name="editarCedula" id="editarCedula" placeholder="Ingrese Cedula"
+                                                    <input type="text" class="form-control" name="editarCedula" id="editarCedula" placeholder="Ingrese cédula"
                                                         required>
                                                     <div class="input-group-append">
                                                         <span class="input-group-text">
@@ -223,7 +223,7 @@
                                             <div class="col-lg-6">
                                                 <div class="input-group mb-3">
 
-                                                    <input type="text" class="form-control" name="editarPeriodo" id="editarPeriodo" placeholder="Ingrese periódo" required>
+                                                    <input type="text" class="form-control" name="editarPeriodo" id="editarPeriodo" placeholder="Ingrese período" required>
 
                                                     <div class="input-group-append">
                                                         <span class="input-group-text">

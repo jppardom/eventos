@@ -46,7 +46,8 @@ if (isset($_SESSION["login"]) && ($_SESSION["login"] == "activo")) {
       $_GET["enlace"] == "inicio" ||
       $_GET["enlace"] == "salir" ||
       $_GET["enlace"] == "peliculas" ||
-      $_GET["enlace"] == "Invitados" ||
+      // Corregido: "invitados" en minúscula; en Linux el archivo es invitados.php y con "Invitados" no cargaba
+      $_GET["enlace"] == "invitados" ||
       $_GET["enlace"] == "usuarios" ||
       $_GET["enlace"] == "ingresos" ||
       $_GET["enlace"] == "estudiantes" ||
@@ -98,21 +99,24 @@ if (isset($_SESSION["login"]) && ($_SESSION["login"] == "activo")) {
 <script src="vistas/plugins/datatables-buttons/js/buttons.print.min.js"></script>
 <script src="vistas/plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 
-<!-- Archivos propios-->
-<script src="vistas/dist/js/peliculas.js"></script>
-<?php if (isset($_GET["enlace"]) && $_GET["enlace"] == "usuarios") { ?>
+<!-- Archivos propios por módulo -->
+<?php
+// Corregido: cada JS solo se carga en su página; antes todos se cargaban juntos y
+// eventos.js inicializaba $(".table") en todas las páginas → error "Cannot reinitialise DataTable"
+$enlaceActual = isset($_GET["enlace"]) ? $_GET["enlace"] : "";
+if ($enlaceActual == "peliculas") { ?>
+  <script src="vistas/dist/js/peliculas.js"></script>
+<?php } elseif ($enlaceActual == "usuarios") { ?>
   <script src="vistas/dist/js/usuarios.js"></script>
+<?php } elseif ($enlaceActual == "ingresos") { ?>
+  <script src="vistas/dist/js/ingresos.js"></script>
+<?php } elseif ($enlaceActual == "estudiantes") { ?>
+  <script src="vistas/dist/js/estudiantes.js"></script>
+<?php } elseif ($enlaceActual == "eventos") { ?>
+  <script src="vistas/dist/js/eventos.js"></script>
+<?php } elseif ($enlaceActual == "invitados") { ?>
+  <script src="vistas/dist/js/invitados.js"></script>
 <?php } ?>
-
-<!-- archivos propios de ingresos-->
-<script src="vistas/dist/js/ingresos.js"></script>
-<!-- Fin de Ingresos.js-->
-
-<!-- archivos propios de estudiantes-->
-<script src="vistas/dist/js/estudiantes.js"></script>
-<!-- Fin de Estudiantes.js-->
-<script src="vistas/dist/js/eventos.js"></script>
-<script src="vistas/dist/js/invitados.js"></script>
 
 
 </body>

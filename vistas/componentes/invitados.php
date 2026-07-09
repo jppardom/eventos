@@ -9,7 +9,7 @@
                   </div>
                   <div class="col-sm-6">
                       <ol class="breadcrumb float-sm-right">
-                          <li class="breadcrumb-item"><a href="inicio">Incio</a></li>
+                          <li class="breadcrumb-item"><a href="inicio">Inicio</a></li>
                           <li class="breadcrumb-item active">Invitados</li>
                       </ol>
                   </div>
@@ -48,14 +48,14 @@
                                                   <div class="input-group-prepend">
                                                       <span class="input-group-text"><i class="fas fa-user"></i></span>
                                                   </div>
-                                                  <input type="text" name="txtCedula" id="txtCedula" class="form-control" placeholder="Seleccione Cedula" readonly>
+                                                  <input type="text" name="txtCedula" id="txtCedula" class="form-control" placeholder="Seleccione cédula" readonly>
                                                   <input type="hidden" name="codigoEstudiante" id="codigoEstudiante" class="form-control">
 
                                                   <!-- apellido -->
                                                   <div class="input-group-prepend">
                                                       <span class="input-group-text"><i class="fas fa-user"></i></span>
                                                   </div>
-                                                  <input type="text" name="txtNombres" id="txtNombres" class="form-control" placeholder="Seleccione Apellido" readonly>
+                                                  <input type="text" name="txtNombres" id="txtNombres" class="form-control" placeholder="Seleccione nombres" readonly>
 
                                                   <button type="button" class="btn btn-outline-primary" data-toggle="modal" data-target="#myEstudiantes">Estudiantes</button>
                                               </div>
@@ -114,7 +114,7 @@
                               </div>
                               <div class="modal-footer">
                                   <button type="submit" class="btn btn-primary">Guardar</button>
-                                  <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                  <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                               </div>
                               <?php
                                 $objInvitado  = new ControladorInvitado();
@@ -124,14 +124,14 @@
                           </div>
                       </div>
                   </div>
-                  <!-- Modal para cosultar Estudiantes -->
+                  <!-- Modal para consultar estudiantes -->
 
                   <div id="myEstudiantes" class="modal modal-child" data-backdrop-limit="1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" data-modal-parent="#myModal">
                       <div class="modal-dialog">
                           <!-- Modal content-->
                           <div class="modal-content">
                               <div class="modal-header">
-                                  <h4 class="modal-title">Consultar estudianes</h4>
+                                  <h4 class="modal-title">Consultar estudiantes</h4>
                                   <button type="button" class="close" data-dismiss="modal">&times;</button>
                               </div>
 
@@ -208,6 +208,7 @@
                               </div>
                               <div class="modal-body">
                                   <form method="post">
+                                      <input type="hidden" name="id_invitado" id="editarIdInvitado">
                                       <div class="card-body">
                                           <div class="row">
                                               <div class="col-lg-6">
@@ -290,7 +291,7 @@
                               </div>
                               <div class="modal-footer">
                                   <button type="submit" class="btn btn-primary">Editar</button>
-                                  <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                  <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                               </div>
                               <?php
                                 $objInvitado->ctrlActualizarDatosI();

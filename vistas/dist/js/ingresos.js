@@ -1,18 +1,13 @@
 $(function () {
-    $("#tableIngresos").DataTable({
+  // Corregido: evita inicializar dos veces la misma tabla (error DataTables tn/3)
+  var $tablaIngresos = $("#tableIngresos");
+  if ($tablaIngresos.length && !$.fn.DataTable.isDataTable($tablaIngresos)) {
+    $tablaIngresos.DataTable({
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
     }).buttons().container().appendTo('#tableIngresos_wrapper .col-md-6:eq(0)');
-    $('#example2').DataTable({
-      "paging": true,
-      "lengthChange": false,
-      "searching": false,
-      "ordering": true,
-      "info": true,
-      "autoWidth": false,
-      "responsive": true,
-    });
-  });
+  }
+});
 
 
   $(".editarIngresoTabla").click(function(){
@@ -48,7 +43,6 @@ $(function () {
     
   });
 
-  //funcion para eliminar un ingreso
   $(".eliminarIngresoTabla").click(function () {
 
     var id_ingreso = $(this).attr("id_ingreso");
@@ -116,5 +110,3 @@ $(function () {
     });
   
   });
-
-  

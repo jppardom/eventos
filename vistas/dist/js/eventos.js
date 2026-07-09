@@ -1,8 +1,11 @@
 $(function () {
-    if ($("#tablePeliculas").length === 0) {
-        $(".table").DataTable({
-            "responsive": true, 
-            "lengthChange": false, 
+    // Corregido: antes usaba $(".table") en todas las páginas y chocaba con usuarios, invitados, etc.
+    // Ahora solo inicializa #tableEventos de esta vista y solo si aún no es DataTable
+    var $tablaEventos = $("#tableEventos");
+    if ($tablaEventos.length && !$.fn.DataTable.isDataTable($tablaEventos)) {
+        $tablaEventos.DataTable({
+            "responsive": true,
+            "lengthChange": false,
             "autoWidth": false,
             "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         }).buttons().container().appendTo('.card-dark .card-header');
