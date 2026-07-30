@@ -87,7 +87,7 @@
                                         <!-- Cantidad Personas -->
                                         <div class="col-lg-6">
                                             <div class="input-group mb-3">
-                                                <input type="number" class="form-control" name="crearCantidad" placeholder="Cantidad de personas"
+                                                <input type="number" class="form-control" id="crearCantidad" name="crearCantidad" placeholder="Cantidad de personas"
                                                     min="1"
                                                     step="1"
                                                     required>
@@ -100,23 +100,7 @@
                                         </div>
                                     </div>
 
-                                    <!-- Fecha -->
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="input-group mb-3">
-                                                <input type="datetime-local"
-                                                    class="form-control"
-                                                    name="crearFecha"
-                                                    step="1"
-                                                    required>
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-calendar"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    
                                 </div>
                             </div>
                             <div class="modal-footer">

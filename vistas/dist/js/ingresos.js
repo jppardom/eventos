@@ -188,18 +188,33 @@ $("#btnLeerQRFile").click(function () {
         processData: false,
         dataType: 'json',
         success: function (respuesta) {
-          console.log("respuestan: ", respuesta.codigo)
+          console.log("respuestan: ", respuesta)
             if (respuesta.status === 'success') {
+              if (!respuesta.ingreso){
                 // Rellenar el input de ID de invitado sin cerrar el modal
                 $("#crearInvitado").val(respuesta.codigo);
+                const input = document.getElementById('crearCantidad');
+                const MIN = 1;
+                const MAX = respuesta.cupo;
 
-                Swal.fire({
-                    icon: 'success',
-                    title: 'QR Leído Correctamente',
-                    text: 'ID del invitado asignado: ' + respuesta.codigo,
+                input.addEventListener('input', () => {
+                  let val = parseInt(input.value, 10);
+                
+                  if (val > MAX) input.value = MAX;
+                  if (val < MIN && input.value !== '') input.value = MIN;
+                });
+
+                
+              }
+              else{
+                  Swal.fire({
+                    icon: 'warning',
+                    title: 'Registo de qr',
+                    text: 'El Qr ya se registro el ingreso: ' + respuesta.codigo,
                     timer: 2000,
                     showConfirmButton: false
                 });
+              }
             } else {
                 Swal.fire('Error', respuesta.mensaje, 'error');
             }

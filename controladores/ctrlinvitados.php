@@ -94,10 +94,8 @@ class ControladorInvitado
                 'cupo' => (int) $_POST['editarCupo'],
                 'codigo_qr' => $_POST['editarqr']
             );
-            var_dump($data);
             $res = ModeloInvitado::editarDatosI($data);
             echo $res;
-
             if ($res == "OK") {
                 echo '<script>
                         Swal.fire({

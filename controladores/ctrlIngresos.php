@@ -4,14 +4,16 @@ class ControladorIngreso
     #accion para guardar un ingreso desde el formulario
     public function ctrlGuardarIngreso()
     {
+        date_default_timezone_set('America/Bogota'); 
+        $fechaActual = date('Y-m-d H:i');
         if (
-            isset($_POST['crearInvitado']) && isset($_POST['crearCantidad']) && isset($_POST['crearFecha'])
+            isset($_POST['crearInvitado']) && isset($_POST['crearCantidad']) 
         ) {
 
             $data = array(
                 "crearInvitado" => $_POST['crearInvitado'],
                 "crearCantidad" => $_POST['crearCantidad'],
-                "crearFecha" => $_POST['crearFecha']
+                "crearFecha" => $fechaActual
             );
 
             $res = ModeloIngreso::guardarIngreso($data);

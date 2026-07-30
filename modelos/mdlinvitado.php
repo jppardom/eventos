@@ -60,7 +60,7 @@ class ModeloInvitado
             return $stm->fetchAll();
         } else {
             $stm = conexion::conectar()->prepare("SELECT * FROM invitados WHERE id_invitado = :id_invitado");
-            $stm->bindParam(":id_invitado", $id, PDO::PARAM_INT);
+            $stm->bindParam(":id_invitado", $id, PDO::PARAM_STR);
             $stm->execute();
             return $stm->fetch();
         }

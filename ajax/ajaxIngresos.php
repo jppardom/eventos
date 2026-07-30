@@ -1,6 +1,7 @@
 <?php
 require_once "../modelos/mdlIngreso.php";
 require_once "../controladores/ctrlIngresos.php";
+require_once "../modelos/mdlinvitado.php";
 require_once __DIR__ . '/../vendor/autoload.php';
 use Zxing\QrReader;
 class ingresosAjax
@@ -78,8 +79,17 @@ if (isset($_POST['operacion']) && $_POST['operacion'] === 'leerQR') {
                 }
             }
 
+             $data = ModeloInvitado::traerDatos(false, trim($textoQR));
+             $respuesta = ControladorIngreso::ctrlCargarDatosIngresos(true, trim($textoQR));
+
+             if ($respuesta)
+               $bool = true;
+            else
+                $bool = false;
+
+
             if (!empty($textoQR)) {
-                echo json_encode(["status" => "success", "codigo" => trim($textoQR)]);
+                echo json_encode(["status" => "success", "codigo" => trim($textoQR), "cupo" =>$data["cupo"], "ingreso" => $bool]);
             } else {
                 echo json_encode([
                     "status" => "error", 
