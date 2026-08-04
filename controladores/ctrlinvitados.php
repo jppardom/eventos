@@ -1,4 +1,5 @@
 <?php
+require_once "libs/phpqrcode/qrlib.php";
 class ControladorInvitado
 {
     #Función para preparar los datos para guardar
@@ -14,6 +15,13 @@ class ControladorInvitado
             isset($_POST["crearCupo"]) &&
             isset($_POST["crearqr"])
         ) {
+            $ruta_qrs = "public/qrs";
+            if (!file_exists($ruta_qrs)) {
+                mkdir($ruta_qrs, 0755, true);
+            }
+            $archivo_nombre = $ruta_qrs ."/". $_POST["id_invitado"] . '.png';
+            $texto_qr = $_POST["id_invitado"];
+            QRcode::png($texto_qr, $archivo_nombre, 'M', 5, 4);
 
 
             $data = array(
@@ -25,7 +33,9 @@ class ControladorInvitado
 
                 "crearCupo" => $_POST["crearCupo"],
 
-                "crearqr" => $_POST["crearqr"]
+                "crearqr" => $_POST["crearqr"], 
+
+                "qr" => $archivo_nombre
 
             );
             
@@ -84,10 +94,8 @@ class ControladorInvitado
                 'cupo' => (int) $_POST['editarCupo'],
                 'codigo_qr' => $_POST['editarqr']
             );
-            var_dump($data);
             $res = ModeloInvitado::editarDatosI($data);
             echo $res;
-
             if ($res == "OK") {
                 echo '<script>
                         Swal.fire({

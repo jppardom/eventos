@@ -118,7 +118,6 @@ if ($enlaceActual == "peliculas") { ?>
   <script src="vistas/dist/js/invitados.js"></script>
 <?php } ?>
 
-
 </body>
 
 </html>
