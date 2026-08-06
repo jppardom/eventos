@@ -34,11 +34,20 @@ $(function () {
         $("#editarIdIngreso").val(respuesta.id_ingreso);
         $("#editarInvitado").val(respuesta.id_invitado);
         $("#editarCantidad").val(respuesta.cantidad_personas);
+        const input = document.getElementById('editarCantidad');
+                const MIN = 1;
+                const MAX = respuesta.cantidad_personas;
+        input.addEventListener('input', () => {
+                  let val = parseInt(input.value, 10);
+                
+                  if (val > MAX) input.value = MAX;
+                  if (val < MIN && input.value !== '') input.value = MIN;
+                });
         
         let fecha = respuesta.fecha.replace(" ", "T");
         $("#editarFecha").val(fecha);
         
-        console.log("Datos desde PHP", respuesta)
+        
       },
       error: function(xhr, status, error) {
               console.error("Error crítico en la petición AJAX:", error);

@@ -142,21 +142,7 @@
                                         <div class="col-lg-6">
 
                                             <div class="input-group mb-3">
-                                                <select id="editarInvitado" name="editarInvitado" class="form-control" required>
-                                                    <option value="0">Seleccione ID del invitado</option>
-
-                                                    <?php
-                                                    $objDatosInvitado = new ControladorDatosInvitado();
-                                                    $datosInvitado = $objDatosInvitado->ctrlCargarDatosInvitados();
-
-                                                    foreach ($datosInvitado as $key => $value) {
-                                                    ?>
-                                                        <option value="<?php echo $value['id_invitado']; ?>">
-                                                            <?php echo $value['id_invitado']; ?>
-                                                        </option>
-                                                    <?php } ?>
-
-                                                </select>
+                                            <input type="text" name="editarInvitado" id="editarInvitado" class="form-control" readonly>
                                                 <div class="input-group-append">
                                                     <span class="input-group-text">
                                                         <i class="fas fa-user"></i>
