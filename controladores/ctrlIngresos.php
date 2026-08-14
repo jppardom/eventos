@@ -65,6 +65,15 @@ class ControladorIngreso
         return $res;
     }
 
+
+    #accion para verificar invitados
+    public static function ctrIngresos($id_invitado)
+    {
+        //llamar a la funcion para traer los datos de los ingresos
+        $res = ModeloIngreso::datosIngreso($id_invitado);
+        return $res;
+    }
+
     #funcion para actualizar un ingreso
     public function ctrlActualizarIngreso()
     {

@@ -35,6 +35,14 @@ class ModeloIngreso
         }
     }
 
+    //función para verificar el qr
+    public static function datosIngreso ($id_invitado){
+        $stm = conexion::conectar()->prepare("SELECT * FROM ingresos WHERE id_invitado = :id_invitado");
+            $stm->bindParam(":id_invitado", $id_invitado, PDO::PARAM_STR);
+            $stm->execute();
+            return $stm->fetch();
+    }
+
     #funcion para editar un ingreso
     public static function editarDatos($data)
     {
