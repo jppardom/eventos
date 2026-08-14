@@ -15,6 +15,7 @@ class reporte_estudiantes extends FPDF
         return $data;
     }
 
+
     // Tabla coloreada
     function FancyTable($header, $data)
     {
