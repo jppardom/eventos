@@ -25,6 +25,7 @@
             <div class="card-header">
                 <!-- Trigger the modal with a button -->
                 <button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal"><i class="fas fa-plus-square"></i> Nuevo Ingreso</button>
+                <a href="reportes/reporte-ingresos.php" class="btn btn-success btn-lg"><i class="fas fa-print"></i>Imprimir reporte</a>
             </div>
             <div class="card-body">
                 <!-- Modal para guardar datos -->
@@ -36,239 +37,239 @@
                                 <h4 class="modal-title">Crear Ingreso</h4>
                             </div>
                             <div class="box mb-3">
-                            
-                            <div class="row mb-3">
-                                <div class="col-6 pr-1">
-                                    <button type="button" id="btnTabCamera" class="btn btn-primary btn-block active" onclick="switchTab('camera')">
-                                        📷 Escanear con Cámara
-                                    </button>
-                                </div>
-                                <div class="col-6 pl-1">
-                                    <button type="button" id="btnTabUpload" class="btn btn-outline-secondary btn-block" onclick="switchTab('upload')">
-                                        📁 Subir desde Computadora
-                                    </button>
-                                </div>
-                            </div>
 
-                            <!-- Opción Cámara -->
-                            <div id="tabCamera" class="tab-content active">
-                                <div id="reader"></div>
-                            </div>
-
-                            <!-- Opción Subir Archivo (Convertido a ID para procesar con JS) -->
-                            <div id="tabUpload" class="tab-content" style="display:none;">
-                                <form id="formSubirQR" enctype="multipart/form-data">
-                                    <p class="mt-2">
-                                        <label>Selecciona imagen del QR:</label><br>
-                                        <input type="file" id="qr_file" name="qr_file" accept="image/*" class="form-control" required>
-                                    </p>
-                                    <!-- type="button" para evitar la recarga del modal -->
-                                    <button type="button" id="btnLeerQRFile" class="btn btn-primary">Leer QR de Imagen</button>
-                                </form>
-                            </div>
-                        </div>
-                        <form method="post">
-                            <div class="modal-body">
-                                <div class="card-body">
-                                    <!-- ID Invitado -->
-                                    <div class="row">
-                                        <div class="col-lg-6">
-
-                                            <div class="input-group mb-3">
-                                                <input type="text" name="crearInvitado" id="crearInvitado" class="form-control" required readonly>
-                                                   
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-user"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- Cantidad Personas -->
-                                        <div class="col-lg-6">
-                                            <div class="input-group mb-3">
-                                                <input type="number" class="form-control" id="crearCantidad" name="crearCantidad" placeholder="Cantidad de personas"
-                                                    min="1"
-                                                    step="1"
-                                                    required>
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-users"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
+                                <div class="row mb-3">
+                                    <div class="col-6 pr-1">
+                                        <button type="button" id="btnTabCamera" class="btn btn-primary btn-block active" onclick="switchTab('camera')">
+                                            📷 Escanear con Cámara
+                                        </button>
                                     </div>
+                                    <div class="col-6 pl-1">
+                                        <button type="button" id="btnTabUpload" class="btn btn-outline-secondary btn-block" onclick="switchTab('upload')">
+                                            📁 Subir desde Computadora
+                                        </button>
+                                    </div>
+                                </div>
 
-                                    
+                                <!-- Opción Cámara -->
+                                <div id="tabCamera" class="tab-content active">
+                                    <div id="reader"></div>
+                                </div>
+
+                                <!-- Opción Subir Archivo (Convertido a ID para procesar con JS) -->
+                                <div id="tabUpload" class="tab-content" style="display:none;">
+                                    <form id="formSubirQR" enctype="multipart/form-data">
+                                        <p class="mt-2">
+                                            <label>Selecciona imagen del QR:</label><br>
+                                            <input type="file" id="qr_file" name="qr_file" accept="image/*" class="form-control" required>
+                                        </p>
+                                        <!-- type="button" para evitar la recarga del modal -->
+                                        <button type="button" id="btnLeerQRFile" class="btn btn-primary">Leer QR de Imagen</button>
+                                    </form>
                                 </div>
                             </div>
-                            <div class="modal-footer">
+                            <form method="post">
+                                <div class="modal-body">
+                                    <div class="card-body">
+                                        <!-- ID Invitado -->
+                                        <div class="row">
+                                            <div class="col-lg-6">
 
-                                <button type="submit" class="btn btn-primary">
-                                    Guardar
-                                </button>
-                                <button type="button"
-                                    class="btn btn-default"
-                                    data-dismiss="modal">
-                                    Cerrar
-                                </button>
+                                                <div class="input-group mb-3">
+                                                    <input type="text" name="crearInvitado" id="crearInvitado" class="form-control" required readonly>
 
-                            </div>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="fas fa-user"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Cantidad Personas -->
+                                            <div class="col-lg-6">
+                                                <div class="input-group mb-3">
+                                                    <input type="number" class="form-control" id="crearCantidad" name="crearCantidad" placeholder="Cantidad de personas"
+                                                        min="1"
+                                                        step="1"
+                                                        required>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="fas fa-users"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
 
-                            <?php
-                            $objIngreso  = new ControladorIngreso();
-                            $objIngreso->ctrlGuardarIngreso();
-                            ?>
 
-                        </form>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+
+                                    <button type="submit" class="btn btn-primary">
+                                        Guardar
+                                    </button>
+                                    <button type="button"
+                                        class="btn btn-default"
+                                        data-dismiss="modal">
+                                        Cerrar
+                                    </button>
+
+                                </div>
+
+                                <?php
+                                $objIngreso  = new ControladorIngreso();
+                                $objIngreso->ctrlGuardarIngreso();
+                                ?>
+
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Modal para editar datos -->
-            <div class="modal fade" id="myModalEditar" role="dialog">
-                <div class="modal-dialog modal-lg">
+                <!-- Modal para editar datos -->
+                <div class="modal fade" id="myModalEditar" role="dialog">
+                    <div class="modal-dialog modal-lg">
 
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h4 class="modal-title">Editar Ingreso</h4>
-                        </div>
-                        <form method="post">
-                            <div class="modal-body">
-                                <div class="card-body">
-                                    <!-- ID Invitado -->
-                                    <div class="row">
-                                        <div class="col-lg-6">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Editar Ingreso</h4>
+                            </div>
+                            <form method="post">
+                                <div class="modal-body">
+                                    <div class="card-body">
+                                        <!-- ID Invitado -->
+                                        <div class="row">
+                                            <div class="col-lg-6">
 
-                                            <div class="input-group mb-3">
-                                            <input type="text" name="editarInvitado" id="editarInvitado" class="form-control" readonly>
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-user"></i>
-                                                    </span>
+                                                <div class="input-group mb-3">
+                                                    <input type="text" name="editarInvitado" id="editarInvitado" class="form-control" readonly>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="fas fa-user"></i>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Cantidad Personas -->
+                                            <div class="col-lg-6">
+                                                <div class="input-group mb-3">
+                                                    <input type="number" id="editarCantidad" class="form-control" name="editarCantidad" placeholder="Cantidad de personas"
+                                                        min="1"
+                                                        required>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="fas fa-users"></i>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <!-- Cantidad Personas -->
-                                        <div class="col-lg-6">
-                                            <div class="input-group mb-3">
-                                                <input type="number" id="editarCantidad" class="form-control" name="editarCantidad" placeholder="Cantidad de personas"
-                                                    min="1"
-                                                    required>
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-users"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                    <!-- Fecha -->
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div class="input-group mb-3">
-                                                <input type="datetime-local"
-                                                    id="editarFecha"
-                                                    class="form-control"
-                                                    name="editarFecha"
-                                                    step="1"
-                                                    required>
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">
-                                                        <i class="fas fa-calendar"></i>
-                                                    </span>
+                                        <!-- Fecha -->
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="input-group mb-3">
+                                                    <input type="datetime-local"
+                                                        id="editarFecha"
+                                                        class="form-control"
+                                                        name="editarFecha"
+                                                        step="1"
+                                                        required>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text">
+                                                            <i class="fas fa-calendar"></i>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <input type="hidden" id="editarIdIngreso" name="editarIdIngreso">
-                            <input type="hidden" id="eliminarIdIngreso" name="eliminarIdIngreso">
+                                <input type="hidden" id="editarIdIngreso" name="editarIdIngreso">
+                                <input type="hidden" id="eliminarIdIngreso" name="eliminarIdIngreso">
 
-                            <div class="modal-footer">
+                                <div class="modal-footer">
 
-                                <button type="submit" class="btn btn-primary">Editar</button>
-                                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                    <button type="submit" class="btn btn-primary">Editar</button>
+                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
 
-                            </div>
+                                </div>
 
-                            <?php
-                            $objIngreso->ctrlActualizarIngreso();
-                            ?>
+                                <?php
+                                $objIngreso->ctrlActualizarIngreso();
+                                ?>
 
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Tabla de para presentar los ingresos -->
-            <table id="tableIngresos" class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>ID_INVITADO</th>
-                        <th>CANTIDAD_PERSONAS</th>
-                        <th>FECHA</th>
-                        <th>ACCIONES</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    $dataIngresos = $objIngreso->ctrlCargarDatosIngresos(true, 0);
-
-                    foreach ($dataIngresos as $key => $value) {
-                    ?>
+                <!-- Tabla de para presentar los ingresos -->
+                <table id="tableIngresos" class="table table-bordered table-striped">
+                    <thead>
                         <tr>
-                            <td><?php echo $value['id_ingreso']; ?></td>
-                            <td><?php echo $value['id_invitado']; ?></td>
-                            <td><?php echo $value['cantidad_personas']; ?></td>
-                            <td><?php echo $value['fecha']; ?></td>
-
-                            <td>
-                                <div class="btn-group">
-                                    <button class="btn btn-warning editarIngresoTabla"
-                                        data-toggle="modal"
-                                        data-target="#myModalEditar"
-                                        id_ingreso="<?php echo $value['id_ingreso']; ?>">
-
-                                        <i class="fas fa-edit"></i>
-                                    </button>
-
-                                    <button class="btn btn-danger eliminarIngresoTabla"
-                                        data-toggle="modal"
-                                        id_ingreso="<?php echo $value['id_ingreso']; ?>">
-
-                                        <i class="fas fa-trash-alt"></i>
-                                    </button>
-                                </div>
-                            </td>
-
+                            <th>ID</th>
+                            <th>ID_INVITADO</th>
+                            <th>CANTIDAD_PERSONAS</th>
+                            <th>FECHA</th>
+                            <th>ACCIONES</th>
                         </tr>
-                    <?php } ?>
+                    </thead>
+                    <tbody>
+                        <?php
+                        $dataIngresos = $objIngreso->ctrlCargarDatosIngresos(true, 0);
 
-                </tbody>
+                        foreach ($dataIngresos as $key => $value) {
+                        ?>
+                            <tr>
+                                <td><?php echo $value['id_ingreso']; ?></td>
+                                <td><?php echo $value['id_invitado']; ?></td>
+                                <td><?php echo $value['cantidad_personas']; ?></td>
+                                <td><?php echo $value['fecha']; ?></td>
 
-                <!-- Pie de tabla -->
-                <tfoot>
-                    <tr>
-                        <th>ID</th>
-                        <th>ID_INVITADO</th>
-                        <th>CANTIDAD_PERSONAS</th>
-                        <th>FECHA</th>
-                        <th>ACCIONES</th>
-                    </tr>
-                </tfoot>
-            </table>
-            <!-- Fin de la tabla de ingresos -->
+                                <td>
+                                    <div class="btn-group">
+                                        <button class="btn btn-warning editarIngresoTabla"
+                                            data-toggle="modal"
+                                            data-target="#myModalEditar"
+                                            id_ingreso="<?php echo $value['id_ingreso']; ?>">
+
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+
+                                        <button class="btn btn-danger eliminarIngresoTabla"
+                                            data-toggle="modal"
+                                            id_ingreso="<?php echo $value['id_ingreso']; ?>">
+
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        <?php } ?>
+
+                    </tbody>
+
+                    <!-- Pie de tabla -->
+                    <tfoot>
+                        <tr>
+                            <th>ID</th>
+                            <th>ID_INVITADO</th>
+                            <th>CANTIDAD_PERSONAS</th>
+                            <th>FECHA</th>
+                            <th>ACCIONES</th>
+                        </tr>
+                    </tfoot>
+                </table>
+                <!-- Fin de la tabla de ingresos -->
+            </div>
+            <!-- /.card-body -->
         </div>
-        <!-- /.card-body -->
-</div>
-<!-- /.card -->
-</section>
-<!-- /.content -->
+        <!-- /.card -->
+    </section>
+    <!-- /.content -->
 </div>
 <!-- /.content-wrapper -->

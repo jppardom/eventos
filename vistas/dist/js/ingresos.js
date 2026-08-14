@@ -202,6 +202,8 @@ $("#btnLeerQRFile").click(function () {
               if (!respuesta.ingreso){
                 // Rellenar el input de ID de invitado sin cerrar el modal
                 $("#crearInvitado").val(respuesta.codigo);
+                $("#crearCantidad").val(respuesta.cupo);
+                
                 const input = document.getElementById('crearCantidad');
                 const MIN = 1;
                 const MAX = respuesta.cupo;
