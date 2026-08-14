@@ -80,7 +80,7 @@ if (isset($_POST['operacion']) && $_POST['operacion'] === 'leerQR') {
             }
 
              $data = ModeloInvitado::traerDatos(false, trim($textoQR));
-             $respuesta = ControladorIngreso::ctrlCargarDatosIngresos(true, trim($textoQR));
+             $respuesta = ControladorIngreso::ctrIngresos(trim($textoQR));
 
              if ($respuesta)
                $bool = true;

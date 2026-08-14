@@ -20,11 +20,13 @@
     <!-- Main content -->
     <section class="content">
 
+
         <!-- Default box -->
         <div class="card">
             <div class="card-header">
                 <!-- Trigger the modal with a button -->
                 <button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal"><i class="fas fa-plus-square"></i> Nuevo Estudiante</button>
+                <a href="reportes/reporte-estudiantes.php" class="btn btn-success btn-lg"><i class="fas fa-print"></i>Imprimir reporte</a>
 
             </div>
             <div class="card-body">
