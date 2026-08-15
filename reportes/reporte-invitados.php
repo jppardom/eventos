@@ -1,8 +1,7 @@
 <?php
-
 require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../controladores/ctrlInvitados.php';
-require_once __DIR__ . '/../modelos/mdlInvitado.php';
+require_once __DIR__ . '/../controladores/ctrlinvitados.php';
+require_once __DIR__ . '/../modelos/mdlinvitado.php';
 
 class reporte_invitados extends FPDF
 {
