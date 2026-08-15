@@ -24,6 +24,7 @@
           <div class="card">
               <div class="card-header">
                   <button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#myModal"><i class="fas fa-plus-square"></i> Nuevo Usuario</button>
+                  <a href="reportes/reporte-usuarios.php" class="btn btn-success btn-lg"><i class="fas fa-print"></i>Imprimir reporte</a>
               </div>
               <div class="card-body">
                   <!-- Modal para guardar datos -->
