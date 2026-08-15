@@ -12,7 +12,7 @@ $eliminar->ctrEliminarEvento();
     <div class="container-fluid">
       <div class="row mb-2">
         <div class="col-sm-6">
-          <h1>Administración de Eventos</h1>
+          <h1>Administracion de Eventos</h1>
         </div>
       </div>
     </div>
@@ -94,9 +94,12 @@ $eliminar->ctrEliminarEvento();
           <div class="card card-dark">
             <div class="card-header">
               <h3 class="card-title">Lista de Eventos Registrados</h3>
+              <a href="pdf/reporteEventos.php" target="_blank" class="btn btn-danger btn-sm float-right">
+                <i class="fas fa-file-pdf"></i> Generar PDF
+              </a>
             </div>
             <div class="card-body p-0">
-        <table id="tableEventos" class="table table-striped table-bordered m-0">
+        <table class="table table-striped table-bordered m-0">
             <thead>
               <tr>
                 <th style="width: 5%">#</th>
@@ -138,10 +141,6 @@ $eliminar->ctrEliminarEvento();
     </div>
   </section>
 </div>
-      <!-- ... Todo el código anterior de la tabla ... -->
-    </div>
-  </section>
-</div> <!-- ÉSTE ES EL ÚLTIMO DIV DEL ARCHIVO -->
 
 <!-- AQUÍ PEGAS EL SCRIPT -->
 <script src="vistas/plugins/jquery/jquery.min.js"></script>
@@ -166,6 +165,5 @@ $(document).on("click", ".btnEliminarEvento", function() {
 })
 
 </script>
-
 
 
